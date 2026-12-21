@@ -47,6 +47,21 @@ pkgs.testers.runNixOSTest {
     machine.succeed("test $(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:${toString webPort}/other.php) = 404")
     machine.succeed("systemctl show plmail-worker.service -p Environment | grep -F 'PLMAIL_TEST_VALUE=value%2Fvalue'")
     machine.succeed("test $(stat -c %a /var/lib/plmail/secrets/generated.env) = 600")
+
+    # Setup runs again on package upgrades. Emulate the old release's compiled
+    # Symfony container and system cache in persistent var/, plus an application
+    # pool that must survive cache invalidation.
+    machine.succeed("sudo -u plmail mkdir -p /var/lib/plmail/var/cache/prod/ContainerOld /var/lib/plmail/var/cache/prod/pools/system /var/lib/plmail/var/cache/prod/pools/app")
+    machine.succeed("sudo -u plmail touch /var/lib/plmail/var/cache/prod/ContainerOld/stale.php /var/lib/plmail/var/cache/prod/pools/system/stale /var/lib/plmail/var/cache/prod/pools/app/persist")
+    machine.succeed("systemctl restart plmail-setup.service")
+    machine.wait_for_unit("plmail-setup.service")
+    machine.wait_for_unit("phpfpm-plmail.service")
+    machine.wait_for_unit("plmail-worker.service")
+    machine.succeed("test ! -e /var/lib/plmail/var/cache/prod/ContainerOld/stale.php")
+    machine.succeed("test ! -e /var/lib/plmail/var/cache/prod/pools/system/stale")
+    machine.succeed("test -e /var/lib/plmail/var/cache/prod/pools/app/persist")
+    machine.wait_until_succeeds("curl --fail --silent http://127.0.0.1:${toString webPort}/healthz")
+
     machine.succeed("sha256sum /var/lib/plmail/secrets/generated.env > /root/secrets.sha256")
     machine.reboot()
     machine.wait_for_unit("plmail-setup.service")

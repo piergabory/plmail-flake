@@ -39,7 +39,7 @@ jobs:
           fi
       - uses: cachix/install-nix-action@v31
         if: steps.release.outputs.tag != ''
-      - name: Update pin and verify the Linux package
+      - name: Update pin and verify package plus upgrade test
         id: update
         if: steps.release.outputs.tag != ''
         env:

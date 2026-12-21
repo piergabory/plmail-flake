@@ -61,6 +61,17 @@ def update(tag):
         )
         print(result.stdout, end="", flush=True)
         if result.returncode == 0:
+            print("Package built; running the NixOS upgrade regression test.", flush=True)
+            subprocess.run(
+                [
+                    "nix",
+                    "build",
+                    ".#checks.x86_64-linux.nixos",
+                    "--no-link",
+                    "--print-build-logs",
+                ],
+                check=True,
+            )
             return
         matches = mismatch.findall(result.stdout)
         if len(matches) != 1 or matches[0][0] not in fields:

@@ -101,9 +101,21 @@ in
       path = [
         php
         pkgs.coreutils
+        pkgs.findutils
         pkgs.openssl
       ];
       restartTriggers = [ cfg.package ];
+      # var/ is persistent mail storage, but Symfony's compiled container and
+      # system cache are specific to the application release. Drop those before
+      # migrations so neither the migration command nor the restarted workers
+      # can boot against stale metadata. Keep application cache pools intact.
+      preStart = ''
+        cache=${lib.escapeShellArg "${cfg.dataDir}/var/cache/prod"}
+        if [ -d "$cache" ]; then
+          find "$cache" -mindepth 1 -maxdepth 1 ! -name pools -exec rm -rf -- {} +
+          rm -rf -- "$cache/pools/system"
+        fi
+      '';
       inherit environment;
       serviceConfig = {
         Type = "oneshot";
@@ -163,6 +175,7 @@ in
         "listen.group" = config.services.nginx.group;
         "listen.mode" = "0660";
         "clear_env" = false;
+        "catch_workers_output" = true;
         "pm" = "dynamic";
         "pm.max_children" = 16;
         "pm.start_servers" = 2;
