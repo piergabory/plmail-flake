@@ -27,7 +27,7 @@ Add the flake input and import its module into your NixOS configuration:
 }
 ```
 
-The application listens on `127.0.0.1:8080`; Mercure listens on `127.0.0.1:3000`. The firewall remains closed. For remote access, use an HTTPS reverse proxy, set `services.plmail.virtualHost`, and configure the public URL and trusted proxies as described in the [upstream guide](https://github.com/karatektus/pl_mail/blob/v0.5.0/docs/install/reverse-proxy.md).
+The application listens on `127.0.0.1:8080`; Mercure listens on `127.0.0.1:3000`. The firewall remains closed. For remote access, use an HTTPS reverse proxy, set `services.plmail.virtualHost`, and configure the public URL and trusted proxies as described in the [upstream guide](https://github.com/karatektus/pl_mail/blob/v0.5.1/docs/install/reverse-proxy.md).
 
 Configure the service with `services.plmail` options. Use `environment` only for non-secret values: Nix store contents are readable by local users. Put secrets in a systemd environment file outside the store and set `secretsFile` to its string path; restart the services after changes. PostgreSQL 17 or later is required; existing clusters are not automatically upgraded. To use an external server, disable `database.enable` and provide `DATABASE_URL` in that file. If pgvector is installed on the external server, an administrator must enable the `vector` extension in the database.
 

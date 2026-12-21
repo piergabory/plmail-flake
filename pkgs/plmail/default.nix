@@ -8,6 +8,7 @@
 }:
 
 let
+  version = "0.5.1";
   php = php84.buildEnv {
     extraConfig = ''
       memory_limit = 2G
@@ -19,9 +20,8 @@ let
   };
   application = php.buildComposerProject2 {
     pname = "plmail";
-    version = "0.5.0";
-    inherit src;
-    vendorHash = "sha256-9rUHkBQ/w3je5Zox4noSnpro86Owtz+akRwtiaFM2XA=";
+    inherit version src;
+    vendorHash = "sha256-GaEo4lNYrA60MABXnjmXFJ4VWmG5w5nuo8kfH1Fhe5Q=";
     composerStrictValidation = false;
     doCheck = false;
     doInstallCheck = false;
@@ -36,7 +36,7 @@ let
   # Symfony's import map downloads versioned modules from a CDN. Fetch them in
   # a fixed-output derivation rather than allowing network access at runtime.
   importmap =
-    runCommand "plmail-importmap-0.5.0"
+    runCommand "plmail-importmap-${version}"
       {
         outputHashAlgo = "sha256";
         outputHashMode = "recursive";
@@ -55,7 +55,7 @@ let
         cp -R assets/vendor "$out"
       '';
 in
-runCommand "plmail-0.5.0"
+runCommand "plmail-${version}"
   {
     nativeBuildInputs = [
       php

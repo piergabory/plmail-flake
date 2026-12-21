@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     plmail = {
-      url = "github:karatektus/pl_mail/v0.5.0";
+      url = "github:karatektus/pl_mail/v0.5.1";
       flake = false;
     };
     mercure = {
