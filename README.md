@@ -39,6 +39,8 @@ Back up both PostgreSQL and `/var/lib/plmail` (or `dataDir`), including `secrets
 
 Run `nix flake check` on Linux to build the packages and NixOS VM tests. Run `nix fmt` to format Nix files. The VM tests require a Linux builder capable of running NixOS tests.
 
+The **Update plMail** workflow checks for stable upstream releases daily and can also be run manually from the Actions tab. It opens or updates a pull request after building the new package on Linux. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the workflow to open PRs. The PR's **Check** workflow may require approval from a maintainer because the updater uses `GITHUB_TOKEN`.
+
 ## License
 
 [AGPL-3.0-or-later](LICENSE). plMail and Mercure are separately licensed.
