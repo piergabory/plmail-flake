@@ -8,7 +8,7 @@
 }:
 
 let
-  version = "0.5.1";
+  version = "0.6.0";
   php = php84.buildEnv {
     extraConfig = ''
       memory_limit = 2G
@@ -21,7 +21,7 @@ let
   application = php.buildComposerProject2 {
     pname = "plmail";
     inherit version src;
-    vendorHash = "sha256-GaEo4lNYrA60MABXnjmXFJ4VWmG5w5nuo8kfH1Fhe5Q=";
+    vendorHash = "sha256-WHt/+c56py2oOjIx3ivhAAqqiGAin9YWRilL29BFLGk=";
     composerStrictValidation = false;
     doCheck = false;
     doInstallCheck = false;
@@ -40,7 +40,7 @@ let
       {
         outputHashAlgo = "sha256";
         outputHashMode = "recursive";
-        outputHash = "sha256-+ILn205yRsTUp0fc1fipIsFcrsG+elHp6S2p5D8z/Ts=";
+        outputHash = "sha256-OxCsEjlL7Bn0wjXBpqumcQuoAw6jdVGG/Ah7B1WgdJc=";
         nativeBuildInputs = [ php ];
       }
       ''
