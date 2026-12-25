@@ -65,7 +65,6 @@
             sourceRevision = inputs.plmail.rev or null;
           };
           nixos = test { };
-          nixos-postgresql-17 = test { postgresqlPackage = pkgs.postgresql_17; };
           nixos-postgresql-17-pgvector = test {
             postgresqlPackage = pkgs.postgresql_17;
             withPgvector = true;

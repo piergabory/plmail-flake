@@ -37,9 +37,9 @@ Back up both PostgreSQL and `/var/lib/plmail` (or `dataDir`), including `secrets
 
 ## Development
 
-Run `nix flake check` on Linux to build the packages and NixOS VM tests. Run `nix fmt` to format Nix files. The VM tests require a Linux builder capable of running NixOS tests.
+Run `nix flake check` on Linux to check the module and run NixOS integration tests for the default PostgreSQL configuration and PostgreSQL 17 with pgvector. These test the flake's packaging and service integration, not plMail's own functionality. Run `nix fmt` to format Nix files. The VM tests require a Linux builder capable of running NixOS tests.
 
-The **Update plMail** workflow checks for stable upstream releases daily and can also be run manually from the Actions tab. It opens or updates a pull request after building the new package on Linux. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the workflow to open PRs. The PR's **Check** workflow may require approval from a maintainer because the updater uses `GITHUB_TOKEN`.
+The **Update plMail** workflow checks for stable upstream releases daily and can also be run manually from the Actions tab. It opens or updates a pull request after building the new package on Linux; the separate **Check** workflow runs the integration tests on the PR. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the workflow to open PRs. The PR's **Check** workflow may require approval from a maintainer because the updater uses `GITHUB_TOKEN`; verify that it has run before merging.
 
 ## License
 
