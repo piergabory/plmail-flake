@@ -34,6 +34,9 @@ let
       MERCURE_URL = "http://127.0.0.1:${toString cfg.mercurePort}/.well-known/mercure";
       MERCURE_COOKIE_NAME = "mercure_access_token";
     }
+    // lib.optionalAttrs ((cfg.package.sourceRevision or null) != null) {
+      APP_COMMIT = cfg.package.sourceRevision;
+    }
     // cfg.environment
   );
   php = cfg.package.phpPackage;

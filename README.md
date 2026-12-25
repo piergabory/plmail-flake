@@ -27,7 +27,7 @@ Add the flake input and import its module into your NixOS configuration:
 }
 ```
 
-The application listens on `127.0.0.1:8080`; Mercure listens on `127.0.0.1:3000`. The firewall remains closed. For remote access, use an HTTPS reverse proxy, set `services.plmail.virtualHost`, and configure the public URL and trusted proxies as described in the [upstream guide](https://github.com/karatektus/pl_mail/blob/v0.5.1/docs/install/reverse-proxy.md).
+The application listens on `127.0.0.1:8080`; Mercure listens on `127.0.0.1:3000`. The firewall remains closed. For remote access, use an HTTPS reverse proxy, set `services.plmail.virtualHost`, and configure the public URL and trusted proxies as described in the [upstream guide](https://github.com/karatektus/pl_mail/blob/v0.6.0/docs/install/reverse-proxy.md).
 
 Configure the service with `services.plmail` options. Use `environment` only for non-secret values: Nix store contents are readable by local users. Put secrets in a systemd environment file outside the store and set `secretsFile` to its string path; restart the services after changes. PostgreSQL 17 or later is required; existing clusters are not automatically upgraded. To use an external server, disable `database.enable` and provide `DATABASE_URL` in that file. If pgvector is installed on the external server, an administrator must enable the `vector` extension in the database.
 
@@ -37,9 +37,9 @@ Back up both PostgreSQL and `/var/lib/plmail` (or `dataDir`), including `secrets
 
 ## Development
 
-Run `nix flake check` on Linux to build the packages and NixOS VM tests. Run `nix fmt` to format Nix files. The VM tests require a Linux builder capable of running NixOS tests.
+Run `nix flake check` on Linux to check the module and run NixOS integration tests for the default PostgreSQL configuration and PostgreSQL 17 with pgvector. These test the flake's packaging and service integration, not plMail's own functionality. Run `nix fmt` to format Nix files. The VM tests require a Linux builder capable of running NixOS tests.
 
-The **Update plMail** workflow checks for stable upstream releases daily and can also be run manually from the Actions tab. It opens or updates a pull request after building the new package on Linux. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the workflow to open PRs. The PR's **Check** workflow may require approval from a maintainer because the updater uses `GITHUB_TOKEN`.
+The **Update plMail** workflow checks for stable upstream releases daily and can also be run manually from the Actions tab. It opens or updates a pull request after building the new package on Linux; the separate **Check** workflow runs the integration tests on the PR. Enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the workflow to open PRs. The PR's **Check** workflow may require approval from a maintainer because the updater uses `GITHUB_TOKEN`; verify that it has run before merging.
 
 ## License
 

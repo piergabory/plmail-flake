@@ -36,16 +36,16 @@
     "plmail": {
       "flake": false,
       "locked": {
-        "lastModified": 1797373987,
-        "narHash": "sha256-hsbZfks2DSXqrHMH4nqG8Jb4NVliuy23wJ18YO5HbCA=",
+        "lastModified": 1798113700,
+        "narHash": "sha256-PzahBqvvd0zhkqsCYgcMPOZgiXkT/HtcQasmBAEXtJ4=",
         "owner": "karatektus",
         "repo": "pl_mail",
-        "rev": "747f002ce41b25be8ab021e568a8d50daeefe199",
+        "rev": "dfcc6c87b796205652920188cbafcdfa57b5e6a5",
         "type": "github"
       },
       "original": {
         "owner": "karatektus",
-        "ref": "v0.5.1",
+        "ref": "v0.6.0",
         "repo": "pl_mail",
         "type": "github"
       }
