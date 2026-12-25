@@ -62,6 +62,7 @@
           module = import ./tests/module.nix {
             inherit nixpkgs pkgs system;
             module = inputs.self.nixosModules.default;
+            sourceRevision = inputs.plmail.rev or null;
           };
           nixos = test { };
           nixos-postgresql-17 = test { postgresqlPackage = pkgs.postgresql_17; };

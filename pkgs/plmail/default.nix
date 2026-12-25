@@ -64,6 +64,7 @@ runCommand "plmail-${version}"
     passthru = {
       phpPackage = php;
       inherit importmap;
+      sourceRevision = src.rev or null;
     };
     meta = {
       description = "Self-hosted mail client";
